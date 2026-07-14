@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AptitudeXcel — Online Aptitude Exam Portal</title>
+  <meta name="description" content="Professional online aptitude examination platform for campus placement preparation. Practice TCS NQT, Infosys, Accenture style aptitude tests.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/login.css">
+  <style>
+    /* Inline critical styles */
+    .form-input { width: 100%; padding: 13px 16px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 0.95rem; color: #1e293b; background: #f8fafc; transition: all 0.25s ease; outline: none; font-family: 'Inter', sans-serif; }
+    .form-input:focus { border-color: #3b82f6; background: white; box-shadow: 0 0 0 4px rgba(59,130,246,0.08); }
+    .form-label { display: block; font-weight: 600; font-size: 0.85rem; color: #475569; margin-bottom: 8px; }
+  </style>
+</head>
+<body class="login-page">
+
+  <!-- Particles -->
+  <div id="particles"></div>
+
+  <!-- Header -->
+  <header class="login-header">
+    <div class="hero-logo" style="margin:0;">
+      <div class="hero-logo-icon" style="width:38px;height:38px;font-size:1.2rem;">🎯</div>
+      <div class="hero-logo-text">
+        <h2 style="font-size:1.1rem;">AptitudeXcel</h2>
+        <span>Placement Prep Portal</span>
+      </div>
+    </div>
+    <div class="header-nav-links">
+      <span class="nav-link-pill active">Home</span>
+      <span class="nav-link-pill" onclick="window.location.href='result.html'">Leaderboard</span>
+    </div>
+    <button class="btn-admin" onclick="window.location.href='admin.html'">
+      ⚙️ Admin Panel
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="login-main">
+    <div class="login-wrapper">
+
+      <!-- Left Hero Panel -->
+      <div class="login-hero">
+        <div class="hero-tagline">
+          Sharpen Your<br><span class="highlight">Aptitude Skills</span><br>Win Your Dream Job
+        </div>
+        <p class="hero-description">
+          A professional mock exam platform simulating real placement tests from TCS NQT, Infosys, Accenture & GATE coaching institutes. Practice with time-bound questions, auto-grading, and detailed coaching explanations.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">11</span>
+            <span class="stat-label">Topics</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">15</span>
+            <span class="stat-label">Q per Topic</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Levels</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">∞</span>
+            <span class="stat-label">Attempts</span>
+          </div>
+        </div>
+
+        <div class="feature-list" style="margin-top:28px;">
+          <div class="feature-item">
+            <div class="feature-icon">⏱️</div>
+            <span>Per-question countdown timer (30s / 60s / 90s)</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🏆</div>
+            <span>Live leaderboard with rank & accuracy</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📚</div>
+            <span>Coaching-style explanations with shortcuts</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">💾</div>
+            <span>Auto-save — answers survive page refresh</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📊</div>
+            <span>Detailed performance analytics & review</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login Card -->
+      <div class="login-card animate-scale-in">
+        <div class="login-card-header">
+          <div style="font-size:2.5rem;margin-bottom:10px;">🎯</div>
+          <h2>Start Your Exam</h2>
+          <p>Enter your details to begin the aptitude test</p>
+        </div>
+
+        <!-- Exam Info Strip -->
+        <div class="exam-info-strip">
+          <div class="exam-info-item">
+            <span class="label">Total Topics</span>
+            <span class="value">11 Chapters</span>
+          </div>
+          <div class="exam-info-item">
+            <span class="label">Questions</span>
+            <span class="value">15 / Topic</span>
+          </div>
+          <div class="exam-info-item">
+            <span class="label">Type</span>
+            <span class="value">Aptitude</span>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+          <div class="form-group" style="margin-bottom:18px;">
+            <label class="form-label" for="fullName">
+              Full Name <span style="color:#ef4444;">*</span>
+            </label>
+            <div class="input-group">
+              <span class="input-icon" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:1rem;">👤</span>
+              <input
+                type="text"
+                id="fullName"
+                class="form-input"
+                placeholder="e.g. Priya Sharma"
+                autocomplete="name"
+                maxlength="60"
+                style="padding-left:42px;"
+                required
+              >
+            </div>
+            <div id="nameError" style="color:#ef4444;font-size:0.78rem;margin-top:5px;display:none;">Please enter your full name.</div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:22px;">
+            <label class="form-label" for="regNumber">
+              PIN / Register Number <span style="color:#ef4444;">*</span>
+            </label>
+            <div class="input-group">
+              <span class="input-icon" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:1rem;">🎓</span>
+              <input
+                type="text"
+                id="regNumber"
+                class="form-input"
+                placeholder="Enter Access PIN"
+                maxlength="20"
+                style="padding-left:42px;"
+                required
+              >
+            </div>
+            <div id="regError" style="color:#ef4444;font-size:0.78rem;margin-top:5px;display:none;">Invalid PIN. Access denied.</div>
+          </div>
+
+          <!-- Instructions -->
+          <div class="instructions-box">
+            <h4>📋 Exam Instructions</h4>
+            <ul>
+              <li>You must select a topic to begin the test series.</li>
+              <li>Each topic contains 15 questions with mixed difficulty (Easy, Medium, Hard).</li>
+              <li>TCS, Infosys, and Cognizant specific hard questions are included.</li>
+              <li>Answers are auto-saved — a page refresh won't lose your progress.</li>
+              <li>The exam ends automatically after 15 questions.</li>
+            </ul>
+          </div>
+
+          <button type="submit" class="btn-start" id="startBtn">
+            <span>Start Exam</span>
+            <span class="btn-arrow">→</span>
+          </button>
+
+          <div class="login-card-footer">
+            🔒 Your data is stored locally and never shared.
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script>
+    // ── Particle generation ──────────────────────────────────
+    function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.width = (Math.random() * 4 + 2) + 'px';
+        p.style.height = p.style.width;
+        p.style.animationDuration = (Math.random() * 15 + 8) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(p);
+      }
+    }
+    createParticles();
+
+    // ── Login handler ────────────────────────────────────────
+    function handleLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const regNum = document.getElementById('regNumber').value.trim();
+      const nameError = document.getElementById('nameError');
+
+      if (!name) {
+        nameError.style.display = 'block';
+        document.getElementById('fullName').focus();
+        return;
+      }
+      nameError.style.display = 'none';
+
+      const allowedPINs = ['24035A0502', '24035A0505', '24035A0525'];
+      const regError = document.getElementById('regError');
+      if (!regNum || !allowedPINs.includes(regNum.toUpperCase())) {
+        regError.style.display = 'block';
+        document.getElementById('regNumber').focus();
+        showToast('Access Denied. Invalid PIN.', 'error');
+        return;
+      }
+      regError.style.display = 'none';
+
+      // Store student info
+      const studentData = {
+        name: name,
+        regNumber: regNum,
+        loginTime: Date.now()
+      };
+      localStorage.setItem('aptEdge_student', JSON.stringify(studentData));
+
+      // Clear any previous exam state for fresh start
+      localStorage.removeItem('aptEdge_examState');
+
+      // Show loading
+      const btn = document.getElementById('startBtn');
+      btn.classList.add('loading');
+      btn.innerHTML = '<span>Verifying Access...</span>';
+
+      showToast('Access Granted, ' + name + '! Loading topics...', 'success');
+
+      setTimeout(() => {
+        window.location.href = 'topics.html';
+      }, 1200);
+    }
+
+    // Input validation live
+    document.getElementById('fullName').addEventListener('input', function() {
+      if (this.value.trim()) {
+        document.getElementById('nameError').style.display = 'none';
+      }
+    });
+
+    document.getElementById('regNumber').addEventListener('input', function() {
+      if (this.value.trim()) {
+        document.getElementById('regError').style.display = 'none';
+      }
+    });
+
+    // ── Toast utility ────────────────────────────────────────
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast toast-' + type;
+      const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+      toast.innerHTML = `<span>${icons[type] || '💬'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.3s'; setTimeout(() => toast.remove(), 300); }, 3000);
+    }
+  </script>
+</body>
+</html>

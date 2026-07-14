@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam — AptitudeXcel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/exam.css">
+</head>
+<body class="exam-page">
+
+  <!-- TOP BAR -->
+  <header class="exam-topbar">
+    <div class="topbar-left">
+      <div class="exam-brand">
+        <div class="exam-brand-icon">🎯</div>
+        <span class="exam-brand-name">AptitudeXcel</span>
+      </div>
+      <div class="exam-separator"></div>
+      <div class="student-info-bar">
+        <div class="student-avatar-sm" id="studentAvatarTop">?</div>
+        <span class="student-name-bar" id="studentNameTop">Loading...</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="progress-compact">
+        <div class="progress-compact-label">
+          <span class="progress-text" id="progressLabel">Question 1 of 15</span>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="score-tracker">
+        Score: <span id="liveScore">0</span> / 30
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN BODY -->
+  <div class="exam-body">
+
+    <!-- QUESTION CARD -->
+    <main>
+      <div class="question-card" id="questionCard">
+
+        <!-- Card Header -->
+        <div class="question-card-header">
+          <div class="question-meta-left">
+            <div class="question-number-chip">
+              Question <span id="qCurrentNum">1</span>
+              <span class="small"> of 15</span>
+            </div>
+            <span class="badge" id="difficultyBadge">Easy</span>
+            <div class="marks-chip">
+              Marks: <span class="mark-val" id="marksChip">1</span>
+            </div>
+            <span class="topic-chip" id="topicChip">Topic</span>
+          </div>
+
+          <!-- Timer -->
+          <div class="question-timer-wrap">
+            <div class="timer-outer">
+              <svg class="timer-svg" viewBox="0 0 80 80">
+                <defs>
+                  <linearGradient id="timerGradSafe" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#10b981"/>
+                    <stop offset="100%" stop-color="#34d399"/>
+                  </linearGradient>
+                  <linearGradient id="timerGradWarn" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#fbbf24"/>
+                  </linearGradient>
+                  <linearGradient id="timerGradDanger" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ef4444"/>
+                    <stop offset="100%" stop-color="#f87171"/>
+                  </linearGradient>
+                </defs>
+                <circle class="timer-track" cx="40" cy="40" r="34"/>
+                <circle class="timer-progress" id="timerRing" cx="40" cy="40" r="34"
+                  stroke="url(#timerGradSafe)"
+                  stroke-dasharray="213.63"
+                  stroke-dashoffset="0"/>
+              </svg>
+              <div class="timer-inner-content">
+                <span class="timer-seconds" id="timerDisplay">30</span>
+                <span class="timer-sec-label">sec</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="question-card-body">
+          <div class="question-text" id="questionText">Loading question...</div>
+
+          <div class="options-grid" id="optionsGrid">
+            <!-- Options injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="question-card-footer">
+          <div class="footer-left">
+            <div class="auto-save-indicator">
+              <div class="auto-save-dot"></div>
+              <span>Auto-saved</span>
+            </div>
+          </div>
+          <button class="btn-next" id="btnNext" onclick="nextQuestion()">
+            Next Question <span class="arrow">→</span>
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="exam-sidebar">
+
+      <!-- Question Navigator -->
+      <div class="sidebar-panel">
+        <div class="sidebar-panel-title">📍 Question Navigator</div>
+        <div class="question-nav-grid" id="questionNavGrid">
+          <!-- Buttons injected -->
+        </div>
+        <div class="nav-legend">
+          <div class="legend-item"><div class="legend-dot not-visited"></div>Not Visited</div>
+          <div class="legend-item"><div class="legend-dot answered"></div>Answered</div>
+          <div class="legend-item"><div class="legend-dot current"></div>Current</div>
+          <div class="legend-item"><div class="legend-dot skipped"></div>Skipped</div>
+        </div>
+      </div>
+
+      <!-- Live Score -->
+      <div class="sidebar-panel">
+        <div class="sidebar-panel-title">📊 Live Summary</div>
+        <div class="score-summary-panel">
+          <div class="score-mini-card correct">
+            <span class="score-mini-val" id="sidebarCorrect">0</span>
+            <span class="score-mini-label">✅ Correct</span>
+          </div>
+          <div class="score-mini-card wrong">
+            <span class="score-mini-val" id="sidebarWrong">0</span>
+            <span class="score-mini-label">❌ Wrong</span>
+          </div>
+          <div class="score-mini-card skipped">
+            <span class="score-mini-val" id="sidebarSkipped">0</span>
+            <span class="score-mini-label">⏭️ Skipped</span>
+          </div>
+          <div class="score-mini-card total">
+            <span class="score-mini-val" id="sidebarScore">0</span>
+            <span class="score-mini-label">🎯 Score</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Difficulty Breakdown -->
+      <div class="sidebar-panel">
+        <div class="sidebar-panel-title">🎚️ Difficulty</div>
+        <div class="difficulty-bars">
+          <div class="diff-bar-row">
+            <span class="diff-bar-label" style="color:#065f46;">Easy</span>
+            <div class="diff-bar-track">
+              <div class="diff-bar-fill" id="diffEasyBar" style="width:0%;background:#10b981;"></div>
+            </div>
+            <span class="diff-bar-count" id="diffEasyCount">0/5</span>
+          </div>
+          <div class="diff-bar-row">
+            <span class="diff-bar-label" style="color:#92400e;">Medium</span>
+            <div class="diff-bar-track">
+              <div class="diff-bar-fill" id="diffMedBar" style="width:0%;background:#f59e0b;"></div>
+            </div>
+            <span class="diff-bar-count" id="diffMedCount">0/5</span>
+          </div>
+          <div class="diff-bar-row">
+            <span class="diff-bar-label" style="color:#7f1d1d;">Hard</span>
+            <div class="diff-bar-track">
+              <div class="diff-bar-fill" id="diffHardBar" style="width:0%;background:#ef4444;"></div>
+            </div>
+            <span class="diff-bar-count" id="diffHardCount">0/5</span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- TIME UP FLASH -->
+  <div class="time-up-flash" id="timeUpFlash" style="display:none;"></div>
+
+  <!-- SUBMIT MODAL -->
+  <div class="modal-overlay" id="submitModal" style="display:none;">
+    <div class="submit-modal">
+      <div class="submit-modal-icon">🎉</div>
+      <h3>Exam Completed!</h3>
+      <p>You have answered all 15 questions. Your responses have been saved. Click below to view your results and performance analysis.</p>
+      <div class="submit-modal-actions">
+        <button class="btn btn-success btn-lg" onclick="goToResults()" style="padding:14px 32px;font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;background:linear-gradient(135deg,#059669,#10b981);color:white;border:none;border-radius:12px;cursor:pointer;box-shadow:0 6px 20px rgba(16,185,129,0.3);">
+          🏆 View Results
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container"></div>
+
+  <!-- Global Error Handler -->
+  <script>
+    window.addEventListener('error', function(e) {
+      const errorDiv = document.createElement('div');
+      errorDiv.style.cssText = 'position:fixed;top:0;left:0;right:0;background:red;color:white;padding:20px;z-index:9999;font-size:16px;white-space:pre-wrap;';
+      errorDiv.textContent = 'JAVASCRIPT ERROR: ' + e.message + '\nFile: ' + e.filename + '\nLine: ' + e.lineno;
+      document.body.prepend(errorDiv);
+    });
+  </script>
+
+  <script src="js/topic_questions.js"></script>
+  <script src="js/exam.js"></script>
+</body>
+</html>
